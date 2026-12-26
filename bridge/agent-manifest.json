@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "factory_quote_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

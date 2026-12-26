@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Quote Desk — Resin Souvenir RFQ Agent</title>
+<link rel="stylesheet" href="assistant.css">
+<style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 16px;line-height:1.6}
+#log{border:1px solid #ccc;border-radius:8px;padding:12px;min-height:80px;white-space:pre-wrap}
+input,button{font-size:16px;padding:8px} #msg{width:75%}
+#agent-app{--ns-primary:#7a3b1e;--ns-accent:#7a3b1e}</style>
+<script type="module" src="site.js"></script></head>
+<body>
+<h1>Factory Quote Desk</h1>
+<p>Describe your custom resin souvenir (product, size, quantity, packaging,
+logo, destination country). Our agent network matches the catalog, checks
+missing specs, and drafts an RFQ for your confirmation. Demo: no prices are
+quoted and no draft is sent anywhere.</p>
+<h2>Quick catalog match (no AI key needed)</h2>
+<div id="log" aria-live="polite"></div>
+<p><input id="msg" placeholder="e.g. 500 resin fridge magnets with our logo, ship to US">
+<button id="send">Match</button></p>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Factory Quote Desk</h2>
+  <p>The assistant matches product lines, checks your specs, and drafts an RFQ after you confirm.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<script type="module">
+import { matchCatalog } from "./site-actions.js";
+const log = document.getElementById("log");
+document.getElementById("send").onclick = () => {
+  const text = document.getElementById("msg").value;
+  const m = matchCatalog(text);
+  log.textContent += `\nYou: ${text}\nMatched: ${m.matches.map(x=>x.name).join(", ")}. ` +
+    `Please confirm size, quantity, packaging, logo and destination so the assistant can draft your RFQ.`;
+};
+</script></body></html>

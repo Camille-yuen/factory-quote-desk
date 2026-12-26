@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "factory_quote_desk",
+        "front_desk"
+      ],
+      "front_man": "front_desk",
+      "network": "factory_quote_desk",
+      "url": "factory_quote_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
